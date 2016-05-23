@@ -24,6 +24,8 @@ While browsing the site, I browsed to what appeared to be bank page at http://19
     <p><span style="color:#000000">For security reasons, this section is hidden.</span></p>
     <p><span style="color:#000000">For a detailed view and documentation of our products, please visit our documentation platform at ****/jabcd0cs/**** on the server. Just login with guest/guest</span></p>
 
+I also selected all content on the web page (Ctrl+A) and confirmed that the information was display, just hidden by the text color matching th background color in the body of the page (Ughh!).
+
 I then browsed to the /jabcd0cs/ and kept going down th rabbit hole. I am greeted with a new page that indicated that the web application OpenDocMan is running. It is also indicated that the OpenDocMan version running is 1.2.7. A quick google search for any vulnerabilities associated with OpenDocMan v1.2.7 brings up a the following link:
 
     https://www.exploit-db.com/exploits/32075/
