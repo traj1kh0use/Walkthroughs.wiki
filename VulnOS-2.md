@@ -1,4 +1,5 @@
-# VulnOSv2 Walkthrough - by traj1kh0use <trajikh0use@gmail.com>
+# VulnOSv2 Walkthrough - by traj1kh0use 
+###traj1kh0use@gmail.com
 
 To begin VulnOSv2, I started by conducting an Nmap scan to get a lay of the land. My host-only network leased the VulnOSv2 victim VM an IP address of 192.168.56.104
     
