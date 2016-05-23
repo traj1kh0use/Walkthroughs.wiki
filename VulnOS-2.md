@@ -38,7 +38,7 @@ I replaced the [host] in the exploit PoC with the URL of my vulnerable VM:
 
 This vulnerability was proven to exist on the web application, as the web app returned both the MySQL version running (5.5.47) as well as all users within the odm_user table. The usernames enumerated were ****guest**** and ****webmin****. The ****webmin**** account is of interest, as it is probably the account that administers the OpenDocMan web application.
 
-With a proven SQLi found, I turned to SQLMap to enumerate further database information:
+With a proven SQLi found, I turned to SQLMap to enumerate further database information. I utilized the -p option to specify the injection parameter. In this instance, it was 'add_value':
 
     root@kali:~# sqlmap -u "http://192.168.56.104/jabcd0cs/ajax_udf.php?q=1&add_value=odm_user" -p "add_value" --dbs
              _
