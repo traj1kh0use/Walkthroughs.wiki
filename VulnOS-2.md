@@ -16,7 +16,7 @@ To begin VulnOSv2, I started by conducting an Nmap scan to get a lay of the land
     
     Nmap done: 1 IP address (1 host up) scanned in 3.08 seconds
 
-With this information, I began my attack by enumerating linked and unlinked content. To enumerate content I used Dirbuster. Having used the common.txt wordlist (In Kali: /usr/share/wordlists/dirb/common.txt). I was able to discover the web application seemed to be running the Drupal CMS. 
+With this information, I began my attack by enumerating linked and unlinked content. To enumerate content I used Dirbuster, having used the common.txt wordlist (In Kali: /usr/share/wordlists/dirb/common.txt). I was able to discover the web application seemed to be running the Drupal CMS by some of the directories and their contents. The results would be noted and saved for further analysis later. 
 
 At this time I began browsing the web application. I followed the link on the main site page, which dropped my into the /jabc/ directory. Upon examination it was confirmed through Wappalyzer that this was indeed a Drupal site. 
 While browsing the site, I browsed to what appeared to be bank page at http://192.168.56.104/jabc/?q=node/7. Upon viewing the source page, I discovered the following lines of code:
