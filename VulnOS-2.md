@@ -1,7 +1,7 @@
 # VulnOSv2 Walkthrough - by traj1kh0use 
 ###traj1kh0use@gmail.com
 
-To begin VulnOSv2, I started by conducting an Nmap scan to get a lay of the land. My host-only network leased the VulnOSv2 victim VM an IP address of 192.168.56.104
+To begin VulnOSv2, I started by conducting an Nmap scan to get a lay of the land. I was running the virtual machine in VirtualBox. My host-only network DHCP server leased the VulnOSv2 victim VM an IP address of 192.168.56.104
     
     root@kali:~# nmap -sT -Pn -p- 192.168.56.104
 
@@ -19,7 +19,7 @@ To begin VulnOSv2, I started by conducting an Nmap scan to get a lay of the land
 With this information, I began my attack by enumerating linked and unlinked content. To enumerate content I used Dirbuster, having used the common.txt wordlist (In Kali: /usr/share/wordlists/dirb/common.txt). I was able to discover the web application seemed to be running the Drupal CMS by some of the directories and their contents. The results would be noted and saved for further analysis later. 
 
 At this time I began browsing the web application. I followed the link on the main site page, which dropped my into the /jabc/ directory. Upon examination it was confirmed through Wappalyzer that this was indeed a Drupal site. 
-While browsing the site, I browsed to what appeared to be bank page at http://192.168.56.104/jabc/?q=node/7. Upon viewing the source page, I discovered the following lines of code:
+While browsing the site, I browsed to what appeared to be without content at http://192.168.56.104/jabc/?q=node/7. Upon viewing the source page, I discovered the following lines of code:
 
     <p><span style="color:#000000">For security reasons, this section is hidden.</span></p>
     <p><span style="color:#000000">For a detailed view and documentation of our products, please visit our documentation platform at ****/jabcd0cs/**** on the server. Just login with guest/guest</span></p>
@@ -205,7 +205,7 @@ One thing I try to do with enumerated credentials is attempt to log into the act
     $ python -c 'import pty;pty.spawn("/bin/bash")'
     webmin@VulnOSv2:~$ 
 
-With a valid system login, I began the enumeration process to escalate privileges. The command I ran in this process was ``uname -a``:
+With a valid system login, I began the enumeration process to escalate privileges. The very first command I ran in this process was ``uname -a``:
 
     webmin@VulnOSv2:~$ uname -a
     Linux VulnOSv2 3.13.0-24-generic #47-Ubuntu SMP Fri May 2 23:31:42 UTC 2014 i686 i686 i686 GNU/Linux
